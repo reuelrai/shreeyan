@@ -10,6 +10,8 @@
 
 html, body { height: 100%; }
 
+html { overflow-x: hidden; }
+
 body {
   background: var(--bg);
   color: var(--ink);
@@ -107,3 +109,13 @@ body {
 @media (max-width: 480px) {
   .actions { gap: 1rem; flex-wrap: wrap; }
 }
+
+/* Lock the page while the question is showing so nothing scrolls */
+html.no-scroll, html.no-scroll body {
+  overflow: hidden;
+  height: 100dvh;
+  overscroll-behavior: none;
+  touch-action: none;
+}
+
+.btn-no { max-width: calc(100vw - 24px); white-space: nowrap; }

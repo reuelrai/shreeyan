@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 
 // ✏️ Edit these lines to make it yours
 const LINES = [
@@ -32,20 +33,33 @@ export default function Page() {
 
   const yesRef = useRef<HTMLButtonElement>(null);
 
+  // The part of the screen the person can actually see right now
+  const visibleArea = () => {
+    const vv = window.visualViewport;
+    return {
+      left: vv?.offsetLeft ?? 0,
+      top: vv?.offsetTop ?? 0,
+      width: vv?.width ?? document.documentElement.clientWidth,
+      height: vv?.height ?? window.innerHeight,
+    };
+  };
+
   const dodge = () => {
     const btn = noRef.current;
     const w = btn?.offsetWidth ?? 120;
     const h = btn?.offsetHeight ?? 48;
-    const pad = 16;
-    const vw = document.documentElement.clientWidth;
-    const vh = window.innerHeight;
+    const pad = 12;
+    const area = visibleArea();
     const yes = yesRef.current?.getBoundingClientRect();
 
-    // Pick a random spot that doesn't sit on top of the Yes button
-    let x = pad, y = pad;
-    for (let i = 0; i < 15; i++) {
-      x = pad + Math.random() * Math.max(vw - w - pad * 2, 0);
-      y = pad + Math.random() * Math.max(vh - h - pad * 2, 0);
+    const maxX = Math.max(area.width - w - pad * 2, 0);
+    const maxY = Math.max(area.height - h - pad * 2, 0);
+
+    // Pick a random spot inside the visible screen that doesn't cover Yes
+    let x = area.left + pad, y = area.top + pad;
+    for (let i = 0; i < 20; i++) {
+      x = area.left + pad + Math.random() * maxX;
+      y = area.top + pad + Math.random() * maxY;
       const overlapsYes =
         yes && x < yes.right + 12 && x + w > yes.left - 12 && y < yes.bottom + 12 && y + h > yes.top - 12;
       if (!overlapsYes) break;
@@ -53,6 +67,36 @@ export default function Page() {
     setPos({ x, y });
     setDodges((d) => d + 1);
   };
+
+  // Keep the page from scrolling while the question is showing
+  useEffect(() => {
+    if (stage !== "ask") return;
+    const html = document.documentElement;
+    html.classList.add("no-scroll");
+    return () => html.classList.remove("no-scroll");
+  }, [stage]);
+
+  // If the screen resizes or rotates, pull the No button back into view
+  useEffect(() => {
+    if (!pos) return;
+    const clamp = () => {
+      const area = visibleArea();
+      const w = noRef.current?.offsetWidth ?? 120;
+      const h = noRef.current?.offsetHeight ?? 48;
+      setPos((p) =>
+        p && {
+          x: Math.min(Math.max(p.x, area.left + 12), area.left + Math.max(area.width - w - 12, 12)),
+          y: Math.min(Math.max(p.y, area.top + 12), area.top + Math.max(area.height - h - 12, 12)),
+        }
+      );
+    };
+    window.addEventListener("resize", clamp);
+    window.visualViewport?.addEventListener("resize", clamp);
+    return () => {
+      window.removeEventListener("resize", clamp);
+      window.visualViewport?.removeEventListener("resize", clamp);
+    };
+  }, [pos !== null]);
 
   const hearts = useMemo(
     () =>
@@ -66,7 +110,26 @@ export default function Page() {
     []
   );
 
-  const yesScale = Math.min(1 + dodges * 0.12, 2);
+  const yesScale = Math.min(1 + dodges * 0.08, 1.5);
+
+  const noButton = (
+    <button
+      ref={noRef}
+      className="btn btn-no"
+      style={pos ? { position: "fixed", left: pos.x, top: pos.y } : undefined}
+      onPointerEnter={dodge}
+      onPointerDown={(e) => {
+        e.preventDefault();
+        dodge();
+      }}
+      onClick={(e) => {
+        e.preventDefault();
+        dodge();
+      }}
+    >
+      {NO_TEXTS[Math.min(dodges, NO_TEXTS.length - 1)]}
+    </button>
+  );
 
   return (
     <main className="stage">
@@ -94,22 +157,7 @@ export default function Page() {
             >
               Yes
             </button>
-            <button
-              ref={noRef}
-              className="btn btn-no"
-              style={pos ? { position: "fixed", left: pos.x, top: pos.y } : undefined}
-              onPointerEnter={dodge}
-              onPointerDown={(e) => {
-                e.preventDefault();
-                dodge();
-              }}
-              onClick={(e) => {
-                e.preventDefault();
-                dodge();
-              }}
-            >
-              {NO_TEXTS[Math.min(dodges, NO_TEXTS.length - 1)]}
-            </button>
+            {pos ? createPortal(noButton, document.body) : noButton}
             {pos && <span className="no-placeholder" aria-hidden />}
           </div>
         </section>
