@@ -1,0 +1,109 @@
+:root {
+  --bg: #3a0f1e;
+  --ink: #ffe3e8;
+  --rose: #ff6b8b;
+  --rose-deep: #d63a62;
+  --lamp: #ffc857;
+}
+
+* { box-sizing: border-box; margin: 0; }
+
+html, body { height: 100%; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body), system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+.stage {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 2rem 1.25rem;
+}
+
+.card {
+  max-width: 34rem;
+  text-align: left;
+  animation: appear 0.9s ease both;
+}
+
+.story {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(1.5rem, 4.5vw, 2.1rem);
+  line-height: 1.4;
+  margin-bottom: 2rem;
+}
+
+.question {
+  font-family: var(--font-display), Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(2.4rem, 9vw, 4.5rem);
+  line-height: 1.05;
+  margin-bottom: 2.5rem;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  min-height: 5rem;
+}
+
+.btn {
+  font: inherit;
+  font-weight: 600;
+  font-size: 1.1rem;
+  padding: 0.9rem 2rem;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: transform 0.25s ease, background 0.2s ease;
+}
+
+.btn:focus-visible { outline: 3px solid var(--lamp); outline-offset: 3px; }
+
+.btn-yes { background: var(--rose); color: #2a0714; }
+.btn-yes:hover { background: var(--lamp); }
+
+.btn-no { touch-action: none; user-select: none; -webkit-tap-highlight-color: transparent; z-index: 10; transition: left 0.15s ease, top 0.15s ease, background 0.2s ease; background: transparent; color: var(--ink); border-color: rgba(255, 227, 232, 0.4); }
+
+.btn-soft { background: transparent; color: var(--lamp); border-color: var(--lamp); }
+.btn-soft:hover { background: var(--lamp); color: #2a0714; }
+
+.hearts { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+
+.hearts span {
+  position: absolute;
+  bottom: -3rem;
+  color: var(--rose);
+  animation-name: rise;
+  animation-timing-function: ease-in;
+  animation-iteration-count: infinite;
+}
+
+.hearts span:nth-child(3n) { color: var(--lamp); }
+.hearts span:nth-child(4n) { color: var(--rose-deep); }
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes rise {
+  to { transform: translateY(-115dvh) rotate(25deg); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card, .hearts span { animation: none; }
+  .hearts span { bottom: 50%; }
+}
+
+.no-placeholder { display: inline-block; width: 7rem; height: 3.2rem; }
+
+@media (max-width: 480px) {
+  .actions { gap: 1rem; flex-wrap: wrap; }
+}
