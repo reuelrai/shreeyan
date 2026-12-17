@@ -121,3 +121,15 @@ html.no-scroll, html.no-scroll body {
 }
 
 .btn-no { max-width: calc(100vw - 24px); white-space: normal; text-align: center; line-height: 1.25; }
+
+.yes-gif {
+  display: block;
+  width: 220px;
+  height: auto;
+  margin-left: auto;
+  margin-right: 0;
+}
+
+.yes-gif {
+  margin-bottom: 15px;
+}

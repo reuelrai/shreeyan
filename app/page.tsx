@@ -10,8 +10,10 @@ const LINES = [
   "So I'll just say it.",
 ];
 const QUESTION = "Will you be my Valentine?";
+const YES_GIF = "/yes.gif";
 const YES_MESSAGE = "You just made my whole year.";
 const YES_SUBTEXT = "Dinner is on me. Wear something comfy.";
+
 const NO_TEXTS = [
   "No", // first label, before any dodge
   "Are you sure?",
@@ -213,16 +215,16 @@ export default function Page() {
   const hearts = useMemo(
     () =>
       Array.from({ length: 50 }, (_, i) => {
-      const rose = Math.random() < 0.4; // about 4 in 10 are roses
-      return {
-        id: i,
-        left: Math.random() * 100,
-        delay: Math.random() * 2.5,
-        duration: 4 + Math.random() * 4,
-        rose,
-        size: rose ? 16 + Math.random() * 14 : 16 + Math.random() * 28,
-      };
-    }),
+        const rose = Math.random() < 0.4; // about 4 in 10 are roses
+        return {
+          id: i,
+          left: Math.random() * 100,
+          delay: Math.random() * 2.5,
+          duration: 4 + Math.random() * 4,
+          rose,
+          size: rose ? 16 + Math.random() * 14 : 16 + Math.random() * 28,
+        };
+      }),
     []
   );
 
@@ -282,6 +284,7 @@ export default function Page() {
       {stage === "yes" && (
         <>
           <section className="card">
+            {YES_GIF && <img className="yes-gif" src={YES_GIF} alt="" />}
             <h1 className="question">{YES_MESSAGE}</h1>
             <p className="story">{YES_SUBTEXT}</p>
           </section>
