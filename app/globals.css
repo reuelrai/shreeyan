@@ -1,10 +1,11 @@
 :root {
-  --bg: #3a0f1e;
+  --bg: #541B32;
   --ink: #ffe3e8;
   --rose: #ff6b8b;
   --rose-deep: #d63a62;
   --lamp: #ffc857;
 }
+
 
 * { box-sizing: border-box; margin: 0; }
 
@@ -14,6 +15,7 @@ html { overflow-x: hidden; }
 
 body {
   background: var(--bg);
+  
   color: var(--ink);
   font-family: var(--font-body), system-ui, sans-serif;
   overflow-x: hidden;
