@@ -118,4 +118,4 @@ html.no-scroll, html.no-scroll body {
   touch-action: none;
 }
 
-.btn-no { max-width: calc(100vw - 24px); white-space: nowrap; }
+.btn-no { max-width: calc(100vw - 24px); white-space: normal; text-align: center; line-height: 1.25; }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
 // ✏️ Edit these lines to make it yours
@@ -12,7 +12,109 @@ const LINES = [
 const QUESTION = "Will you be my Valentine?";
 const YES_MESSAGE = "You just made my whole year.";
 const YES_SUBTEXT = "Dinner is on me. Wear something comfy.";
-const NO_TEXTS = ["No", "Are you sure?", "Really?", "Think again", "Please?", "Last chance", "You can't catch me"];
+const NO_TEXTS = [
+  "No", // first label, before any dodge
+  "Are you sure?",
+  "Pakka?",
+  "Soch le feri",
+  "No = Yes in my dictionary",
+  "Error 404: No not found",
+  "Button is shy, try again",
+  "No is on vacation",
+  "My heart says no to your no",
+  "Invalid option",
+  "Try again but with feeling",
+  "That no had a typo",
+  "No is loading... never loads",
+  "No ran away (literally)",
+  "Sorry, you can only say yes",
+  "No is illegal here",
+  "Think about brother's happiness",
+  "No + No = Yes?",
+  "Are you rejecting or blushing?",
+  "No button is tired, click yes",
+  "This no is expired",
+  "No is too mainstream",
+  "Be a rebel, click yes",
+  "Your finger slipped, right?",
+  "No needs permission",
+  "No is under maintenance",
+  "Plot twist: No means Yes",
+  "No is allergic to you",
+  "No has left the chat",
+  "No? I didn't hear that",
+  "Rejected your rejection",
+  "No is not in syllabus",
+  "Yes is cuter though",
+  "No button filed a resignation",
+  "Nice try, again",
+  "No is buffering",
+  "System only accepts Yes",
+  "No got cold feet",
+  "Say yes for Feb 14",
+  "No is scared of commitment, oops opposite",
+  "No is playing hide and seek",
+  "Are you sure sure?",
+  "Double sure?",
+  "Triple sure? Nope",
+  "99% say yes, be the 99%",
+  "No is banned",
+  "No is glitching",
+  "No is shy, it moved",
+  "Oops wrong button",
+  "Yes is waiting for you",
+  "No = Yes with extra steps",
+  "You misclicked, I know",
+  "No is out of stock",
+  "Only yes in store today",
+  "No needs a software update",
+  "Your heart says yes tho",
+  "No is not an option (literally)",
+  "Nice joke, now click yes",
+  "No had network issue",
+  "No is on airplane mode",
+  "Valentine hates No",
+  "Brother will be sad if no",
+  "No is too expensive",
+  "Yes is free",
+  "No is cancelled",
+  "Uno reverse: No -> Yes",
+  "No just self-destructed",
+  "No is fake news",
+  "Reconsider, wookieeee style",
+  "No is not aesthetic",
+  "Yes is aesthetic",
+  "No is having second thoughts",
+  "No is blushing, can't click",
+  "Ask your heart again",
+  "No button is on a break",
+  "Cupid rejected your no",
+  "No is not valentine approved",
+  "That was a practice no, real one is yes",
+  "No is not allowed past 11pm",
+  "Yes looks better on you",
+  "No is ghosting you now",
+  "No got rejected, ironic",
+  "No is not invited",
+  "You meant yes, right?",
+  "No is under review",
+  "Review failed, click yes",
+  "No is too heavy, floats away",
+  "No is allergic to Feb 14",
+  "Yes is destiny",
+  "No is a typo, autocorrected to yes",
+  "No is in another castle",
+  "Try no again for surprise",
+  "Surprise: still no no",
+  "Okay last chance... still yes only",
+  "No is taking a nap",
+  "No is dreaming of yes",
+  "No is not your type",
+  "Yes is your type",
+  "No left, yes stayed",
+  "Final boss: say yes",
+  "See? You were meant to say yes.",
+];
 
 type Stage = "story" | "ask" | "yes";
 
@@ -76,25 +178,35 @@ export default function Page() {
     return () => html.classList.remove("no-scroll");
   }, [stage]);
 
-  // If the screen resizes or rotates, pull the No button back into view
+  // Keep the No button fully inside the visible screen (its size changes with its text)
+  const clampToView = () => {
+    const btn = noRef.current;
+    if (!btn) return;
+    const area = visibleArea();
+    const w = btn.offsetWidth;
+    const h = btn.offsetHeight;
+    const pad = 12;
+    setPos((p) => {
+      if (!p) return p;
+      const x = Math.min(Math.max(p.x, area.left + pad), area.left + Math.max(area.width - w - pad, pad));
+      const y = Math.min(Math.max(p.y, area.top + pad), area.top + Math.max(area.height - h - pad, pad));
+      return x === p.x && y === p.y ? p : { x, y };
+    });
+  };
+
+  // After every text change, re-check before the screen repaints
+  useLayoutEffect(() => {
+    clampToView();
+  }, [dodges]);
+
+  // On resize / rotate / browser bar changes
   useEffect(() => {
     if (!pos) return;
-    const clamp = () => {
-      const area = visibleArea();
-      const w = noRef.current?.offsetWidth ?? 120;
-      const h = noRef.current?.offsetHeight ?? 48;
-      setPos((p) =>
-        p && {
-          x: Math.min(Math.max(p.x, area.left + 12), area.left + Math.max(area.width - w - 12, 12)),
-          y: Math.min(Math.max(p.y, area.top + 12), area.top + Math.max(area.height - h - 12, 12)),
-        }
-      );
-    };
-    window.addEventListener("resize", clamp);
-    window.visualViewport?.addEventListener("resize", clamp);
+    window.addEventListener("resize", clampToView);
+    window.visualViewport?.addEventListener("resize", clampToView);
     return () => {
-      window.removeEventListener("resize", clamp);
-      window.visualViewport?.removeEventListener("resize", clamp);
+      window.removeEventListener("resize", clampToView);
+      window.visualViewport?.removeEventListener("resize", clampToView);
     };
   }, [pos !== null]);
 
