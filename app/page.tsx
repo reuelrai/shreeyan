@@ -212,13 +212,17 @@ export default function Page() {
 
   const hearts = useMemo(
     () =>
-      Array.from({ length: 36 }, (_, i) => ({
+      Array.from({ length: 50 }, (_, i) => {
+      const rose = Math.random() < 0.4; // about 4 in 10 are roses
+      return {
         id: i,
         left: Math.random() * 100,
         delay: Math.random() * 2.5,
         duration: 4 + Math.random() * 4,
-        size: 16 + Math.random() * 28,
-      })),
+        rose,
+        size: rose ? 16 + Math.random() * 14 : 16 + Math.random() * 28,
+      };
+    }),
     []
   );
 
@@ -292,7 +296,7 @@ export default function Page() {
                   animationDuration: `${h.duration}s`,
                 }}
               >
-                ♥
+                {h.rose ? "🌹" : "♥"}
               </span>
             ))}
           </div>
