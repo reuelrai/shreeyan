@@ -3,6 +3,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
+
 // ✏️ Edit these lines to make it yours
 const LINES = [
   "I've been meaning to ask you something.",
@@ -306,5 +307,6 @@ export default function Page() {
         </>
       )}
     </main>
+    
   );
 }
