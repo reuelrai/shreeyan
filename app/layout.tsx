@@ -7,7 +7,7 @@ const body = DM_Sans({ subsets: ["latin"], variable: "--font-body" });
 
 export const metadata: Metadata = {
   title: "A question for you",
-  description: "Oh my go my golu molu muffins my darling, we can edit this one too...",
+  description: "Oh my go my golu molu muffins",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
