@@ -12,8 +12,8 @@ const LINES = [
 ];
 const QUESTION = "Will you be my Girlfriend?";
 const YES_GIF = "/yes.gif";
-const YES_MESSAGE = "You just made my whole year.";
-const YES_SUBTEXT = "Dinner is on me. Wear something comfy.";
+const YES_MESSAGE = "I think this is where my favourite chapter begins.";
+const YES_SUBTEXT = "Then let this be the beginning of something beautiful. I don’t know what tomorrow holds, but I’m really glad I get to find out with you. ❤️";
 
 const NO_TEXTS = [
   "No", // first label, before any dodge
@@ -286,8 +286,8 @@ export default function Page() {
         <>
           <section className="card">
             {YES_GIF && <img className="yes-gif" src={YES_GIF} alt="" />}
-            <h1 className="question">{YES_MESSAGE}</h1>
-            <p className="story">{YES_SUBTEXT}</p>
+            <h1 className="question question-yes">{YES_MESSAGE}</h1>
+            <p className="story story-yes">{YES_SUBTEXT}</p>
           </section>
           <div className="hearts" aria-hidden>
             {hearts.map((h) => (
@@ -307,6 +307,6 @@ export default function Page() {
         </>
       )}
     </main>
-    
+
   );
 }

@@ -6,11 +6,19 @@
   --lamp: #ffc857;
 }
 
-* { box-sizing: border-box; margin: 0; }
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
 
-html, body { height: 100%; }
+html,
+body {
+  height: 100%;
+}
 
-html { overflow-x: hidden; }
+html {
+  overflow-x: hidden;
+}
 
 body {
   background: radial-gradient(circle at 50% 40%, #7a2548 0%, #541B32 65%) var(--bg);
@@ -68,17 +76,48 @@ body {
   transition: transform 0.25s ease, background 0.2s ease;
 }
 
-.btn:focus-visible { outline: 3px solid var(--lamp); outline-offset: 3px; }
+.btn:focus-visible {
+  outline: 3px solid var(--lamp);
+  outline-offset: 3px;
+}
 
-.btn-yes { background: var(--rose); color: #2a0714; }
-.btn-yes:hover { background: var(--lamp); }
+.btn-yes {
+  background: var(--rose);
+  color: #2a0714;
+}
 
-.btn-no { touch-action: none; user-select: none; -webkit-tap-highlight-color: transparent; z-index: 10; transition: left 0.15s ease, top 0.15s ease, background 0.2s ease; background: transparent; color: var(--ink); border-color: rgba(255, 227, 232, 0.4); }
+.btn-yes:hover {
+  background: var(--lamp);
+}
 
-.btn-soft { background: transparent; color: var(--lamp); border-color: var(--lamp); }
-.btn-soft:hover { background: var(--lamp); color: #2a0714; }
+.btn-no {
+  touch-action: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  z-index: 10;
+  transition: left 0.15s ease, top 0.15s ease, background 0.2s ease;
+  background: transparent;
+  color: var(--ink);
+  border-color: rgba(255, 227, 232, 0.4);
+}
 
-.hearts { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+.btn-soft {
+  background: transparent;
+  color: var(--lamp);
+  border-color: var(--lamp);
+}
+
+.btn-soft:hover {
+  background: var(--lamp);
+  color: #2a0714;
+}
+
+.hearts {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
 
 .hearts span {
   position: absolute;
@@ -89,47 +128,93 @@ body {
   animation-iteration-count: infinite;
 }
 
-.hearts span:nth-child(3n) { color: var(--lamp); }
-.hearts span:nth-child(4n) { color: var(--rose-deep); }
+.hearts span:nth-child(3n) {
+  color: var(--lamp);
+}
+
+.hearts span:nth-child(4n) {
+  color: var(--rose-deep);
+}
 
 @keyframes appear {
-  from { opacity: 0; transform: translateY(12px); }
-  to { opacity: 1; transform: none; }
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 @keyframes rise {
-  to { transform: translateY(-115dvh) rotate(25deg); opacity: 0; }
+  to {
+    transform: translateY(-115dvh) rotate(25deg);
+    opacity: 0;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .card, .hearts span { animation: none; }
-  .hearts span { bottom: 50%; }
+
+  .card,
+  .hearts span {
+    animation: none;
+  }
+
+  .hearts span {
+    bottom: 50%;
+  }
 }
 
-.no-placeholder { display: inline-block; width: 7rem; height: 3.2rem; }
+.no-placeholder {
+  display: inline-block;
+  width: 7rem;
+  height: 3.2rem;
+}
 
 @media (max-width: 480px) {
-  .actions { gap: 1rem; flex-wrap: wrap; }
+  .actions {
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
 }
 
 /* Lock the page while the question is showing so nothing scrolls */
-html.no-scroll, html.no-scroll body {
+html.no-scroll,
+html.no-scroll body {
   overflow: hidden;
   height: 100dvh;
   overscroll-behavior: none;
   touch-action: none;
 }
 
-.btn-no { max-width: calc(100vw - 24px); white-space: normal; text-align: center; line-height: 1.25; }
+.btn-no {
+  max-width: calc(100vw - 24px);
+  white-space: normal;
+  text-align: center;
+  line-height: 1.25;
+}
 
+/* ---- Yes screen ---- */
 .yes-gif {
   display: block;
   width: 220px;
+  max-width: 100%;
   height: auto;
-  margin-left: auto;
-  margin-right: 0;
+  margin: 0 0 1rem auto;
+  /* pushes the gif to the right */
 }
 
-.yes-gif {
-  margin-bottom: 15px;
+/* Smaller text so the longer message fits */
+.question-yes {
+  font-size: clamp(1.6rem, 6vw, 2.4rem);
+  line-height: 1.2;
+  margin-bottom: 1.25rem;
+}
+
+.story-yes {
+  font-size: clamp(1rem, 3.6vw, 1.2rem);
+  line-height: 1.6;
+  margin-bottom: 0;
 }
