@@ -10,7 +10,7 @@ const LINES = [
   "Every day with you feels a little easier and a lot brighter.",
   "So I'll just say it.",
 ];
-const QUESTION = "Will you be my Valentine?";
+const QUESTION = "Will you be my Girlfriend?";
 const YES_GIF = "/yes.gif";
 const YES_MESSAGE = "You just made my whole year.";
 const YES_SUBTEXT = "Dinner is on me. Wear something comfy.";
